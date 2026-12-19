@@ -2,16 +2,7 @@
 
 <img src="assets/header.svg" alt="MatrixLAB — a precise workspace for matrix mathematics" width="100%" />
 
-<p>
-  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/stars/MrCheeku/MatrixLAB?style=for-the-badge&label=STARS" alt="GitHub stars" /></a>
-  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/last-commit/MrCheeku/MatrixLAB?style=for-the-badge&label=UPDATED" alt="Last commit" /></a>
-  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/repo-size/MrCheeku/MatrixLAB?style=for-the-badge&label=SIZE" alt="Repository size" /></a>
-  <a href="https://github.com/MrCheeku/MatrixLAB/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/MrCheeku/MatrixLAB/tests.yml?branch=main&style=for-the-badge&label=TESTS" alt="GitHub Actions test status" /></a>
-</p>
-
 <p><strong>Enter matrices • Compute exactly • Understand the result</strong></p>
-
-<a href="https://github.com/MrCheeku"><img src="https://img.shields.io/badge/ENGINEERED%20BY-Mr.Cheeku-111827?style=for-the-badge&logo=github&logoColor=white" alt="Engineered by Mr.Cheeku — open GitHub profile" /></a>
 
 </div>
 
@@ -356,44 +347,6 @@ The service is configured to bind to the platform-provided port and use `/api/he
 MatrixLAB is an evolving educational project. The local matrix calculator and its exact-arithmetic engine are the core experience; AI explanations are an optional integration that requires user-provided Anthropic credentials.
 
 For questions, bugs, or feature requests, open an issue in the [MatrixLAB repository](https://github.com/MrCheeku/MatrixLAB/issues).
-
----
-
-## 🌐 Official Links
-
-<div align="center">
-
-<a href="https://techwithcheeku.lovable.app/"><img src="https://img.shields.io/badge/Visit%20Tech%20with%20Cheeku-Website-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit Tech with Cheeku website" /></a>
-
-<a href="https://whatsapp.com/channel/0029Vb9OpwgD8SDvISwrn73Y"><img src="https://img.shields.io/badge/Join%20WhatsApp%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Join Tech with Cheeku WhatsApp channel" /></a>
-
-<a href="https://discord.gg/c9Ce54dw96"><img src="https://img.shields.io/badge/Join%20My%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join My Discord" /></a>
-
-</div>
-
----
-
-## 👨‍💻 Engineered By
-
-<div align="center">
-
-<a href="https://github.com/MrCheeku"><img src="https://avatars.githubusercontent.com/u/235286067?v=4" width="88" height="88" alt="Mr.Cheeku GitHub avatar" /></a>
-
-### **Mr.Cheeku**
-
-<a href="https://github.com/MrCheeku"><img src="https://img.shields.io/badge/Visit%20Developer%20Profile-↗-111827?style=for-the-badge&logo=github&logoColor=white" alt="Visit Mr.Cheeku's GitHub profile" /></a>
-
-</div>
-
----
-
-<div align="center">
-
-<a href="https://github.com/MrCheeku/MatrixLAB/issues">Report an issue</a>
-&nbsp;•&nbsp;
-<a href="https://github.com/MrCheeku/MatrixLAB">View source</a>
-&nbsp;•&nbsp;
-<a href="https://github.com/MrCheeku">Developer profile</a>
 
 <br /><br />
 
