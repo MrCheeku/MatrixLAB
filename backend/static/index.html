@@ -66,6 +66,7 @@ function renderResult(data){
  else html='<div class="resultlabel">Computed matrix · '+data.shape.join(" × ")+'</div><div class="resultmatrix" style="grid-template-columns:repeat('+data.shape[1]+',minmax(35px,1fr))">'+data.result.flat().map(v=>'<div class="resultcell">'+esc(v)+'</div>').join("")+'</div>';
  html+='<p class="note">'+esc(data.note||"Exact result computed by MatrixLAB.")+'</p>';
  if(data.kind==="matrix")html+='<div class="resultactions"><button class="ghost" data-use="A">Use as A</button><button class="ghost" data-use="B">Use as B</button><button class="ghost" id="copyResult">Copy result</button></div>';
+ if(state.explain)html+='<div class="resultactions"><button class="ghost" id="explainResult">✦ Explain this calculation</button></div>';
  $("result").innerHTML=html;
  document.querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.use]=data.result.map(row=>row.slice());renderEditors();}));
  const copy=$("copyResult");if(copy)copy.addEventListener("click",()=>navigator.clipboard?.writeText(data.result.map(r=>r.join("\t")).join("\n")));
@@ -77,7 +78,7 @@ async function calculate(){
  catch(error){$("resultShape").textContent="CHECK INPUT";$("result").innerHTML='<div class="error">'+esc(error.message)+"</div>";}
  finally{btn.disabled=false;btn.innerHTML="Calculate result&nbsp; ↗";}
 }
-async function checkHealth(){try{const r=await fetch("/api/health");if(!r.ok)throw new Error();const d=await r.json();$("apiDot").classList.add("live");$("apiStatus").textContent=d.explain?"Engine + AI ready":"Engine online · AI optional";}catch{$("apiStatus").textContent="Start backend to calculate";}}
+async function checkHealth(){try{const r=await fetch("/api/health");if(!r.ok)throw new Error();const d=await r.json();state.explain=!!d.explain;$("apiDot").classList.add("live");$("apiStatus").textContent=d.explain?"Engine + AI ready":"Engine online · AI optional";}catch{$("apiStatus").textContent="Start backend to calculate";}}
 $("operations").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(!b)return;state.op=b.dataset.op;renderOps();renderEditors();});
 $("calculate").addEventListener("click",calculate);$("year").textContent=new Date().getFullYear();
 renderOps();renderEditors();checkHealth();
