@@ -70,11 +70,12 @@ function renderResult(data){
  $("result").innerHTML=html;
  document.querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.use]=data.result.map(row=>row.slice());renderEditors();}));
  const copy=$("copyResult");if(copy)copy.addEventListener("click",()=>navigator.clipboard?.writeText(data.result.map(r=>r.join("\t")).join("\n")));
+ const explain=$("explainResult");if(explain)explain.addEventListener("click",async()=>{explain.disabled=true;explain.textContent="Explaining…";try{const answer=await request("/api/explain",state.lastInput);const panel=document.createElement("div");panel.className="explain";panel.innerHTML='<div class="resultlabel">AI STUDY NOTE · '+esc(answer.model||"MatrixLAB")+'</div><p>'+esc(answer.explanation||answer.explain_error||"The explanation is unavailable right now.")+'</p>';$("result").append(panel);}catch(error){const panel=document.createElement("div");panel.className="explain";panel.textContent=error.message;$("result").append(panel);}finally{explain.disabled=false;explain.textContent="✦ Explain this calculation";}});
 }
 async function request(path,payload){const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||data.ok===false)throw new Error(data.error||"The calculation could not be completed.");return data;}
 async function calculate(){
  const btn=$("calculate");btn.disabled=true;btn.textContent="Calculating…";
- try{const payload={op:state.op,A:state.A,B:two()?state.B:undefined,k:$("scalar").value};const data=await request("/api/compute",payload);renderResult(data);}
+ try{const payload={op:state.op,A:state.A,B:two()?state.B:undefined,k:$("scalar").value};state.lastInput=payload;const data=await request("/api/compute",payload);renderResult(data);}
  catch(error){$("resultShape").textContent="CHECK INPUT";$("result").innerHTML='<div class="error">'+esc(error.message)+"</div>";}
  finally{btn.disabled=false;btn.innerHTML="Calculate result&nbsp; ↗";}
 }
