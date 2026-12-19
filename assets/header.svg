@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360" role="img" aria-labelledby="title desc">
+<title id="title">MatrixLAB — Linear Algebra Workspace</title>
+<desc id="desc">A dark navy and electric blue mathematical banner with matrix notation and geometric grid details.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".55" stop-color="#10294b"/><stop offset="1" stop-color="#071426"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#93c5fd" stroke-opacity=".09"/></pattern>
+  <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+</defs>
+<rect width="1400" height="360" rx="28" fill="url(#bg)"/>
+<rect width="1400" height="360" rx="28" fill="url(#grid)"/>
+<circle cx="1120" cy="165" r="150" fill="#2563eb" opacity=".22" filter="url(#blur)"/>
+<g fill="none" stroke="url(#glow)" stroke-width="2" opacity=".8">
+  <path d="M930 88h-22v184h22M1180 88h22v184h-22"/>
+  <path d="M980 120h150M980 165h150M980 210h150M980 255h150" opacity=".25"/>
+</g>
+<g fill="#bae6fd" font-family="monospace" font-size="28" opacity=".9">
+  <text x="965" y="132">1/2</text><text x="1080" y="132">3</text>
+  <text x="965" y="177">-4</text><text x="1080" y="177">7/3</text>
+  <text x="965" y="222">0</text><text x="1080" y="222">1</text>
+</g>
+<g transform="translate(94 0)">
+  <text x="0" y="145" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">MatrixLAB</text>
+  <rect x="2" y="169" width="112" height="5" rx="2.5" fill="url(#glow)"/>
+  <text x="0" y="218" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="27">A precise workspace for matrix mathematics.</text>
+  <text x="0" y="270" fill="#7dd3fc" font-family="monospace" font-size="17" letter-spacing="3">EXPLORE  •  COMPUTE  •  UNDERSTAND</text>
+</g>
+<text x="1300" y="322" text-anchor="end" fill="#64748b" font-family="monospace" font-size="13">ENGINEERED BY MR.CHEEKU</text>
+</svg>
