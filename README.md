@@ -81,6 +81,17 @@ From the `backend` directory:
 python -m unittest discover -s tests -v
 ```
 
+## ☁️ Deploy to Render
+
+A deployment blueprint is included in `render.yaml`.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint** and connect this repository.
+3. Render reads the blueprint, creates the web service, and provides a public URL.
+4. Add `ANTHROPIC_API_KEY` and `MATRIXLAB_MODELS` as Render environment variables only if you want AI explanations.
+
+The service binds to Render's assigned port and exposes `/api/health` as its health check. A public deployment is not created until you connect and deploy the repository in Render.
+
 ## 🧠 Optional AI explanations
 
 MatrixLAB can optionally request a short, student-friendly explanation of a calculation through the Anthropic Messages API.
