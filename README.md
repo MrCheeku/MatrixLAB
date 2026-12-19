@@ -142,22 +142,19 @@ MatrixLAB/
 │   ├── header.svg
 │   └── footer.svg
 │
-├── backend/
-│   ├── README.md
-│   ├── engine.py
-│   ├── llm.py
-│   ├── resilient.py
-│   ├── server.py
-│   ├── requirements.txt
-│   │
-│   ├── static/
-│   │   └── index.html
-│   │
-│   └── tests/
-│       ├── test_engine.py
-│       ├── test_resilient.py
-│       └── test_server.py
+├── static/
+│   └── index.html
 │
+├── engine.py
+├── llm.py
+├── resilient.py
+├── server.py
+│
+├── test_engine.py
+├── test_resilient.py
+├── test_server.py
+│
+├── BACKEND_README.md
 ├── .gitignore
 ├── README.md
 └── render.yaml
@@ -200,7 +197,6 @@ cd MatrixLAB
 ### 2. Start the application
 
 ```bash
-cd backend
 python server.py
 ```
 
@@ -313,7 +309,7 @@ The test suite covers:
 - HTTP server endpoints and error handling.
 - Resilient AI request behavior and fallback handling.
 
-Run the tests from the `backend` directory:
+Run the tests from the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
