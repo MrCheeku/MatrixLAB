@@ -55,7 +55,7 @@ class Compute(Api):
     def test_serves_page(self):
         s, b = self.call("/")
         self.assertEqual(s, 200)
-        self.assertIn(b"MatrixLAB", b)
+        self.assertIn(b"MatrixLab", b)
 
 
 class Explain(Api):
