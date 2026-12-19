@@ -6,6 +6,12 @@
 
 </div>
 
+<p align="center">
+  <a href="https://mrcheeku.github.io/MatrixLAB/">
+    <img src="https://img.shields.io/badge/LIVE%20PREVIEW-OPEN%20WEBSITE-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open MatrixLAB Live Preview">
+  </a>
+</p>
+
 ---
 
 ## 🧮 What is MatrixLAB?
