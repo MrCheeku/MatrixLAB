@@ -10,23 +10,22 @@
 
 ## 🧮 What is MatrixLAB?
 
-**MatrixLAB** is an interactive linear algebra workspace designed to make matrix calculations clear, accessible, and precise. It combines a responsive browser interface with a lightweight Python engine that performs calculations using exact rational arithmetic.
+**MatrixLAB** is an interactive linear algebra workspace that combines a standalone browser calculator with a lightweight Python API.
 
-Create matrices, choose an operation, and inspect the result in one focused workspace. Instead of relying on approximate floating-point calculations, MatrixLAB preserves rational values such as `1/3` throughout supported operations.
+The supplied browser page lets you edit matrices and calculate common operations directly in JavaScript. Separately, the Python API provides exact rational calculations using `fractions.Fraction`, plus optional AI explanations through a dedicated endpoint.
 
-> **Core principle:** mathematical calculations are performed by the Python engine. Optional AI explanations help interpret completed results; they do not replace or determine the answer.
+> **Implementation note:** the current browser page does not call the Python API. Its visible calculations run locally in JavaScript; exact rational arithmetic and AI explanations are available through the Python API endpoints.
 
 ### ✨ Highlights
 
 | Capability | What it does |
 |---|---|
-| **Matrix Calculator** | Performs 10 core operations, including arithmetic, determinant, inverse, rank, RREF, and trace. |
-| **Exact Arithmetic** | Uses Python's `fractions.Fraction` to preserve rational results without floating-point rounding. |
-| **Interactive Workspace** | Provides editable matrices, dimension controls, and quick-fill helpers. |
-| **Result Reuse** | Copies results and reuses them as a new matrix input. |
-| **Optional AI Explanations** | Uses the Anthropic Messages API to explain a calculation after the exact result has been computed. |
-| **Lightweight Backend** | Runs the core application using the Python standard library, without third-party backend packages. |
-| **Automated Tests** | Checks the calculation engine, HTTP endpoints, validation, and resilient AI request handling. |
+| **Browser Calculator** | Provides seven interactive operations: add, subtract, multiply, scalar multiplication, transpose, determinant, and inverse. |
+| **Exact Python API** | Supports 10 operations and preserves rational values with `fractions.Fraction`. |
+| **Interactive Workspace** | Includes editable matrices, dimension controls, identity/random/clear helpers, and result reuse. |
+| **Optional AI Endpoint** | The `/api/explain` endpoint can explain an exact API result using the Anthropic Messages API. It is not currently connected to the browser page. |
+| **Lightweight Backend** | Uses the Python standard library; no third-party backend packages are required. |
+| **Automated Tests** | Covers matrix operations, HTTP endpoints, input validation, retries, and AI model fallback. |
 
 ---
 
@@ -36,7 +35,7 @@ Create matrices, choose an operation, and inspect the result in one focused work
 Create Matrix → Choose Operation → Calculate → Inspect Result → Understand
 ```
 
-MatrixLAB supports matrix dimensions from **1×1 to 6×6** and accepts integer, finite decimal, and fraction inputs.
+The browser calculator supports matrix dimensions from **1×1 to 6×6** and accepts integer, decimal, and fraction-style inputs. Browser calculations use JavaScript numbers, so fractional results are approximate. The Python API also enforces a 6×6 maximum and computes exact rational results.
 
 ### Supported operations
 
@@ -49,9 +48,9 @@ MatrixLAB supports matrix dimensions from **1×1 to 6×6** and accepts integer, 
 | Transpose | `T` | Exchanges rows and columns. |
 | Determinant | `det` | Calculates the determinant of a square matrix. |
 | Inverse | `inv` | Finds the inverse when it exists. |
-| Rank | `rank` | Determines the number of pivot positions. |
-| Reduced row echelon form | `rref` | Computes the reduced row echelon form. |
-| Trace | `trace` | Adds the entries on the main diagonal. |
+| Rank | `rank` | Determines the number of pivot positions (**API only**). |
+| Reduced row echelon form | `rref` | Computes the reduced row echelon form (**API only**). |
+| Trace | `trace` | Adds the entries on the main diagonal (**API only**). |
 
 ---
 
@@ -84,17 +83,18 @@ MatrixLAB supports matrix dimensions from **1×1 to 6×6** and accepts integer, 
 
 ## 🧭 Project Architecture
 
-The application is intentionally divided into a browser interface, calculation engine, HTTP layer, and optional explanation service.
+The browser page and Python API are currently separate calculation paths. The Python server delivers the page and also exposes an independent JSON API.
 
 ```mermaid
 flowchart TB
     A["🧮 MatrixLAB"] --> B["🖥️ Browser Workspace"]
-    B --> C["🔌 Python HTTP Server"]
-    C --> D["🧠 Matrix Calculation Engine"]
-    D --> E["📐 Exact Rational Result"]
-    E --> F["📊 Result Display"]
-    E --> G["💬 Optional AI Explanation"]
-    G --> H["☁️ Anthropic Messages API"]
+    B --> C["⚡ JavaScript Calculator"]
+    C --> D["📊 Browser Result"]
+    A --> E["🔌 Python HTTP Server"]
+    E --> F["🧠 Exact Matrix Engine"]
+    F --> G["📐 Rational API Result"]
+    E --> H["💬 Optional Explain Endpoint"]
+    H --> I["☁️ Anthropic Messages API"]
 
     classDef root fill:#7c3aed,stroke:#c4b5fd,color:#fff,stroke-width:3px;
     classDef ui fill:#2563eb,stroke:#93c5fd,color:#fff,stroke-width:2px;
@@ -104,36 +104,30 @@ flowchart TB
     classDef ai fill:#d97706,stroke:#fcd34d,color:#fff,stroke-width:2px;
 
     class A root;
-    class B ui;
-    class C backend;
-    class D math;
-    class E,F result;
-    class G,H ai;
-
+    class B,C ui;
+    class E backend;
+    class F math;
+    class D,G result;
+    class H,I ai;
     linkStyle default stroke:#94a3b8,stroke-width:2px;
 ```
 
 ### 🔄 How the pieces connect
 
 ```text
-🖥️ Browser Interface
-        │
-        ▼
-🔌 Python HTTP Server
-        │
-        ▼
-🧠 Matrix Engine ─────────────► 📐 Exact Result
-                                      │
-                         ┌────────────┴────────────┐
-                         ▼                         ▼
-                  📊 Result UI             💬 Optional AI
-                                                   │
-                                                   ▼
-                                         ☁️ Anthropic API
+Browser page:
+Browser → JavaScript calculator → displayed result
+
+Python API:
+HTTP request → Python server → exact matrix engine → JSON result
+                                           │
+                              Optional /api/explain request
+                                           │
+                                           ▼
+                                  Anthropic Messages API
 ```
 
-The AI integration is optional. Matrix calculations remain available without an Anthropic API key.
-
+The static page is served at `/`. It currently performs its visible calculations in the browser and does not send them to `/api/compute`. The Python API can be used independently by another client. AI explanations are optional and remain unavailable unless the required environment variables are configured.
 <details>
 <summary>📂 View Project Structure</summary>
 
@@ -149,6 +143,7 @@ MatrixLAB/
 │   └── footer.svg
 │
 ├── backend/
+│   ├── README.md
 │   ├── engine.py
 │   ├── llm.py
 │   ├── resilient.py
@@ -172,9 +167,9 @@ MatrixLAB/
 
 ---
 
-## 🎯 Exact Arithmetic
+## 🎯 Exact Arithmetic (Python API)
 
-Many calculators use floating-point values, which can introduce tiny representation errors into some calculations. MatrixLAB uses Python's `fractions.Fraction` to represent rational values exactly.
+The Python calculation engine uses `fractions.Fraction` to represent rational values exactly. This avoids floating-point rounding in API results. The standalone browser page uses JavaScript numbers and is therefore approximate for some fractional calculations.
 
 **Example**
 
@@ -225,7 +220,7 @@ http://127.0.0.1:8000
 
 MatrixLAB can request a student-friendly explanation of a completed calculation through the **Anthropic Messages API**.
 
-The calculation engine computes the exact answer first. The AI service receives the calculation context to explain the result; it is not used as the mathematical source of truth.
+The `/api/explain` endpoint computes the exact answer with the Python engine first. The AI service receives that result and its calculation context to explain it; it is not used as the mathematical source of truth. The current static browser page does not yet expose or call this endpoint.
 
 ### Configure environment variables
 
