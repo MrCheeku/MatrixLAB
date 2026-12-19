@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: python --version
-    startCommand: python backend/server.py
+    startCommand: python server.py
     healthCheckPath: /api/health
     envVars:
       - key: HOST
