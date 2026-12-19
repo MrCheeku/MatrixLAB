@@ -1,121 +1,242 @@
 <div align="center">
 
-# MatrixLAB
+<img src="assets/header.svg" alt="MatrixLAB — a precise workspace for matrix mathematics" width="100%" />
 
-### A precise workspace for matrix mathematics.
+<p>
+  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/stars/MrCheeku/MatrixLAB?style=for-the-badge&label=STARS" alt="GitHub stars" /></a>
+  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/last-commit/MrCheeku/MatrixLAB?style=for-the-badge&label=UPDATED" alt="Last commit" /></a>
+  <a href="https://github.com/MrCheeku/MatrixLAB"><img src="https://img.shields.io/github/repo-size/MrCheeku/MatrixLAB?style=for-the-badge&label=SIZE" alt="Repository size" /></a>
+  <a href="https://github.com/MrCheeku/MatrixLAB/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/MrCheeku/MatrixLAB/tests.yml?branch=main&style=for-the-badge&label=TESTS" alt="GitHub Actions test status" /></a>
+</p>
 
-**Explore linear algebra through interactive calculations, exact rational arithmetic, and optional AI-powered explanations.**
+<p><strong>Enter matrices • Compute exactly • Understand the result</strong></p>
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/Backend-Standard%20Library-2F855A?style=flat-square)](#requirements)
-[![Arithmetic](https://img.shields.io/badge/Arithmetic-Exact%20Rational-805AD5?style=flat-square)](#exact-arithmetic)
-[![License](https://img.shields.io/badge/License-See%20Repository-64748B?style=flat-square)](LICENSE)
-
-[Overview](#overview) · [Capabilities](#capabilities) · [Getting Started](#getting-started) · [API Reference](#http-api) · [Deployment](#deployment)
+<a href="https://github.com/MrCheeku"><img src="https://img.shields.io/badge/ENGINEERED%20BY-Mr.Cheeku-111827?style=for-the-badge&logo=github&logoColor=white" alt="Engineered by Mr.Cheeku — open GitHub profile" /></a>
 
 </div>
 
 ---
 
-## Overview
+## 🧮 What is MatrixLAB?
 
-MatrixLAB is an interactive linear algebra application for working with matrices in a clear, practical environment. It combines a lightweight browser interface with a Python calculation engine designed to preserve mathematical precision.
+**MatrixLAB** is an interactive linear algebra workspace designed to make matrix calculations clear, accessible, and precise. It combines a responsive browser interface with a lightweight Python engine that performs calculations using exact rational arithmetic.
 
-Create and edit matrices, select an operation, and inspect the result without installing a heavyweight numerical stack. For supported inputs, calculations use exact rational arithmetic rather than relying on binary floating-point approximations.
+Create matrices, choose an operation, and inspect the result in one focused workspace. Instead of relying on approximate floating-point calculations, MatrixLAB preserves rational values such as `1/3` throughout supported operations.
 
-The application is intended for students, educators, and developers who want a straightforward way to explore core matrix operations.
+> **Core principle:** mathematical calculations are performed by the Python engine. Optional AI explanations help interpret completed results; they do not replace or determine the answer.
 
-## Capabilities
+### ✨ Highlights
 
-### Matrix operations
+| Capability | What it does |
+|---|---|
+| **Matrix Calculator** | Performs 10 core operations, including arithmetic, determinant, inverse, rank, RREF, and trace. |
+| **Exact Arithmetic** | Uses Python's `fractions.Fraction` to preserve rational results without floating-point rounding. |
+| **Interactive Workspace** | Provides editable matrices, dimension controls, and quick-fill helpers. |
+| **Result Reuse** | Copies results and reuses them as a new matrix input. |
+| **Optional AI Explanations** | Uses the Anthropic Messages API to explain a calculation after the exact result has been computed. |
+| **Lightweight Backend** | Runs the core application using the Python standard library, without third-party backend packages. |
+| **Automated Tests** | Checks the calculation engine, HTTP endpoints, validation, and resilient AI request handling. |
 
-| Operation | API operation | Description |
-|---|---|---|
-| Addition | `add` | Adds matrices with matching dimensions. |
-| Subtraction | `sub` | Subtracts corresponding matrix entries. |
-| Multiplication | `mul` | Multiplies dimensionally compatible matrices. |
-| Scalar multiplication | `scale` | Multiplies every entry by a scalar. |
-| Transpose | `T` | Exchanges matrix rows and columns. |
-| Determinant | `det` | Calculates the determinant of a square matrix. |
-| Inverse | `inv` | Calculates the inverse when the matrix is invertible. |
-| Rank | `rank` | Determines the number of pivot positions. |
-| Reduced row echelon form | `rref` | Reduces a matrix to RREF. |
-| Trace | `trace` | Calculates the sum of the main diagonal. |
+---
 
-### Interactive workspace
-
-- Edit matrix entries directly in the browser.
-- Work with matrix dimensions from 1×1 through 6×6.
-- Initialize matrices with identity values or random values.
-- Clear, swap, and reuse matrices and calculation results.
-- Enter integers, finite decimals, and fraction values.
-- Copy calculated results for use elsewhere.
-- Use a responsive interface on desktop and mobile screens.
-
-### Exact arithmetic
-
-MatrixLAB uses Python's `fractions.Fraction` for its calculation engine. This keeps rational values exact throughout supported operations.
-
-For example:
+## ✨ Core Experience
 
 ```text
-1/3 + 1/6 = 1/2
+Create Matrix → Choose Operation → Calculate → Inspect Result → Understand
 ```
 
-The result is represented as the exact fraction `1/2`, rather than an approximate decimal value.
+MatrixLAB supports matrix dimensions from **1×1 to 6×6** and accepts integer, finite decimal, and fraction inputs.
 
-## Architecture
+### Supported operations
 
-MatrixLAB keeps its responsibilities separated:
+| Operation | API code | Description |
+|---|---|---|
+| Addition | `add` | Adds matrices with matching dimensions. |
+| Subtraction | `sub` | Subtracts corresponding entries. |
+| Multiplication | `mul` | Multiplies compatible matrices. |
+| Scalar multiplication | `scale` | Multiplies every entry by a scalar. |
+| Transpose | `T` | Exchanges rows and columns. |
+| Determinant | `det` | Calculates the determinant of a square matrix. |
+| Inverse | `inv` | Finds the inverse when it exists. |
+| Rank | `rank` | Determines the number of pivot positions. |
+| Reduced row echelon form | `rref` | Computes the reduced row echelon form. |
+| Trace | `trace` | Adds the entries on the main diagonal. |
 
-1. **Browser interface** — provides the matrix editor, operation controls, and result presentation.
-2. **Calculation engine** — validates matrix inputs and performs exact mathematical operations.
-3. **HTTP server** — serves the interface and exposes the JSON API.
-4. **Optional explanation service** — sends completed calculations to an AI model for an educational explanation. It does not calculate or replace the mathematical result.
+---
 
-This separation keeps the core calculator usable without AI credentials or third-party backend packages.
+## 🧰 Tech Stack
 
-## Getting started
+<div align="center">
+
+### Backend & Runtime
+<img src="https://skillicons.dev/icons?i=python" alt="Python" />
+
+<img src="https://img.shields.io/badge/HTTP-Standard%20Library-2563eb?style=flat-square" alt="Python standard library HTTP server" />
+<img src="https://img.shields.io/badge/Fractions-Exact%20Rational%20Arithmetic-7c3aed?style=flat-square" alt="Exact rational arithmetic" />
+
+### Frontend
+<img src="https://img.shields.io/badge/HTML5-Interface-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+<img src="https://img.shields.io/badge/CSS3-Responsive%20UI-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+<img src="https://img.shields.io/badge/JavaScript-Interactive%20Workspace-F7DF1E?style=flat-square&logo=javascript&logoColor=111827" alt="JavaScript" />
+
+### Optional AI Integration
+<img src="https://img.shields.io/badge/Anthropic-Messages%20API-191919?style=flat-square" alt="Anthropic Messages API" />
+
+### Quality & Deployment
+<img src="https://img.shields.io/badge/Tests-Python%20unittest-0EA5E9?style=flat-square" alt="Python unittest" />
+<img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+<img src="https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat-square&logo=render&logoColor=111827" alt="Render" />
+
+</div>
+
+---
+
+## 🧭 Project Architecture
+
+The application is intentionally divided into a browser interface, calculation engine, HTTP layer, and optional explanation service.
+
+```mermaid
+flowchart TB
+    A["🧮 MatrixLAB"] --> B["🖥️ Browser Workspace"]
+    B --> C["🔌 Python HTTP Server"]
+    C --> D["🧠 Matrix Calculation Engine"]
+    D --> E["📐 Exact Rational Result"]
+    E --> F["📊 Result Display"]
+    E --> G["💬 Optional AI Explanation"]
+    G --> H["☁️ Anthropic Messages API"]
+
+    classDef root fill:#7c3aed,stroke:#c4b5fd,color:#fff,stroke-width:3px;
+    classDef ui fill:#2563eb,stroke:#93c5fd,color:#fff,stroke-width:2px;
+    classDef backend fill:#475569,stroke:#cbd5e1,color:#fff,stroke-width:2px;
+    classDef math fill:#0891b2,stroke:#67e8f9,color:#fff,stroke-width:2px;
+    classDef result fill:#059669,stroke:#6ee7b7,color:#fff,stroke-width:2px;
+    classDef ai fill:#d97706,stroke:#fcd34d,color:#fff,stroke-width:2px;
+
+    class A root;
+    class B ui;
+    class C backend;
+    class D math;
+    class E,F result;
+    class G,H ai;
+
+    linkStyle default stroke:#94a3b8,stroke-width:2px;
+```
+
+### 🔄 How the pieces connect
+
+```text
+🖥️ Browser Interface
+        │
+        ▼
+🔌 Python HTTP Server
+        │
+        ▼
+🧠 Matrix Engine ─────────────► 📐 Exact Result
+                                      │
+                         ┌────────────┴────────────┐
+                         ▼                         ▼
+                  📊 Result UI             💬 Optional AI
+                                                   │
+                                                   ▼
+                                         ☁️ Anthropic API
+```
+
+The AI integration is optional. Matrix calculations remain available without an Anthropic API key.
+
+<details>
+<summary>📂 View Project Structure</summary>
+
+```text
+MatrixLAB/
+│
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
+├── assets/
+│   ├── header.svg
+│   └── footer.svg
+│
+├── backend/
+│   ├── engine.py
+│   ├── llm.py
+│   ├── resilient.py
+│   ├── server.py
+│   ├── requirements.txt
+│   │
+│   ├── static/
+│   │   └── index.html
+│   │
+│   └── tests/
+│       ├── test_engine.py
+│       ├── test_resilient.py
+│       └── test_server.py
+│
+├── .gitignore
+├── README.md
+└── render.yaml
+```
+
+</details>
+
+---
+
+## 🎯 Exact Arithmetic
+
+Many calculators use floating-point values, which can introduce tiny representation errors into some calculations. MatrixLAB uses Python's `fractions.Fraction` to represent rational values exactly.
+
+**Example**
+
+```text
+Input:   1/3 + 1/6
+Output:  1/2
+```
+
+This approach is especially useful when learning fraction-based matrix operations and checking hand-worked solutions.
+
+---
+
+## 🚀 Getting Started
 
 ### Requirements
 
-- Python 3.11 or newer
-- Git (optional, for cloning the repository)
+- Python **3.11 or newer**
+- Git (optional)
 - A modern web browser
 
-### Run locally
-
-Clone the repository and start the backend:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/MrCheeku/MatrixLAB.git
-cd MatrixLAB/backend
+cd MatrixLAB
+```
+
+### 2. Start the application
+
+```bash
+cd backend
 python server.py
 ```
 
-Then open:
+### 3. Open MatrixLAB
+
+Visit the local address in your browser:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-The backend uses the Python standard library; no third-party Python packages are required for the core application.
+**No third-party Python packages are required** for the core backend. The included `requirements.txt` documents that dependency-free setup.
 
-### Run the test suite
+---
 
-From the `backend` directory:
+## 🧠 Optional AI Explanations
 
-```bash
-python -m unittest discover -s tests -v
-```
+MatrixLAB can request a student-friendly explanation of a completed calculation through the **Anthropic Messages API**.
 
-## Optional AI explanations
+The calculation engine computes the exact answer first. The AI service receives the calculation context to explain the result; it is not used as the mathematical source of truth.
 
-MatrixLAB can provide student-friendly explanations through the Anthropic Messages API. The exact calculation is performed by the local Python engine first; the AI service is used only to explain the completed result.
-
-AI explanations are optional and remain disabled unless the required environment variables are configured.
-
-Set the variables before starting the server:
+### Configure environment variables
 
 **macOS / Linux**
 
@@ -133,20 +254,24 @@ $env:MATRIXLAB_MODELS="your-model-id"
 python server.py
 ```
 
-Use a valid model identifier supported by your Anthropic account. Keep credentials in environment variables or a secure deployment secret store. Do not commit API keys to source control.
+AI explanations remain unavailable when these variables are not configured. Use a model identifier supported by your Anthropic account.
 
-## HTTP API
+> 🔐 **Credential safety:** never commit API keys to Git, README files, screenshots, or public issue reports. Configure secrets through environment variables or your hosting provider's secret settings.
 
-The backend exposes a JSON API for calculations and optional explanations.
+---
+
+## 🔌 HTTP API
+
+MatrixLAB exposes a small JSON API for calculations and optional explanations.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Returns server health and optional AI availability. |
+| `GET` | `/api/health` | Reports server health and optional AI availability. |
 | `GET` | `/api/ops` | Lists supported matrix operations. |
-| `POST` | `/api/compute` | Performs a matrix calculation. |
-| `POST` | `/api/explain` | Returns a calculation with an optional AI explanation. |
+| `POST` | `/api/compute` | Executes a matrix calculation. |
+| `POST` | `/api/explain` | Calculates and optionally explains a result. |
 
-### Calculation request
+### Example request
 
 ```http
 POST /api/compute
@@ -174,96 +299,104 @@ Content-Type: application/json
 }
 ```
 
-Matrix entries can be supplied as integers, finite decimals, or fraction strings such as `"7/12"`. Invalid operations and incompatible dimensions return an HTTP 400 response with an error message.
+Matrix entries can be integers, finite decimals, or fraction strings such as `"7/12"`. Invalid operations and incompatible dimensions return an HTTP 400 response with an error message.
 
-## Deployment
+---
 
-A Render Blueprint is provided in the repository as `render.yaml`.
+## 🛡️ Reliability & Implementation
 
-1. Sign in to [Render](https://render.com/).
-2. Select **New → Blueprint**.
-3. Connect the `MrCheeku/MatrixLAB` GitHub repository.
-4. Review the service configuration and deploy the Blueprint.
-5. If AI explanations are required, add `ANTHROPIC_API_KEY` and `MATRIXLAB_MODELS` in the service's environment settings.
+MatrixLAB includes several safeguards and engineering choices:
 
-The service is configured to bind to the platform-provided port and use `/api/health` for its health check.
+- **Exact calculations:** rational arithmetic through Python's `fractions.Fraction`.
+- **Input limits:** matrix dimensions are capped at 6×6 and request bodies are size-limited.
+- **HTTP response handling:** API responses include `Cache-Control: no-store`.
+- **AI rate limiting:** explanation requests are rate-limited per client.
+- **Resilient AI requests:** bounded retries, retry-after handling, backoff, and model fallback.
+- **Privacy-conscious logging:** API credentials and request bodies are not written to application logs.
+- **Automated verification:** GitHub Actions runs the Python test suite on pushes and pull requests to `main`.
 
-**Deployment note:** the presence of `render.yaml` does not itself publish the application. A public instance becomes available after the repository is connected and deployed through Render.
+---
 
-## Reliability and implementation notes
+## 🧪 Testing
 
-- Rational calculations are implemented with Python's `fractions.Fraction`.
-- Matrix dimensions are limited to 6×6.
-- Request bodies are size-limited.
-- API responses include `Cache-Control: no-store`.
-- AI explanation requests are rate-limited per client.
-- AI requests use bounded retries, retry-after handling, backoff, and model fallback.
-- API credentials and request bodies are not written to application logs.
-- Automated tests run through the repository's GitHub Actions workflow.
+The test suite covers:
 
-## Repository structure
+- Exact fraction arithmetic and matrix operations.
+- Determinants, inverses, rank, RREF, transpose, and trace.
+- Invalid inputs, incompatible dimensions, and matrix-size limits.
+- HTTP server endpoints and error handling.
+- Resilient AI request behavior and fallback handling.
 
-```text
-MatrixLAB/
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-├── backend/
-│   ├── engine.py
-│   ├── llm.py
-│   ├── resilient.py
-│   ├── server.py
-│   ├── requirements.txt
-│   ├── static/
-│   │   └── index.html
-│   └── tests/
-│       ├── test_engine.py
-│       ├── test_resilient.py
-│       └── test_server.py
-├── .gitignore
-├── README.md
-└── render.yaml
-```
-
-## Testing
-
-The automated test suite covers the calculation engine, server endpoints, validation behavior, and resilient AI request handling.
-
-Run the tests locally from the `backend` directory:
+Run the tests from the `backend` directory:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The GitHub Actions workflow runs the test suite on pushes and pull requests targeting the main branch.
+---
 
-## Contributing
+## ☁️ Deployment
 
-Contributions that improve correctness, usability, documentation, or test coverage are welcome.
+A [Render Blueprint](render.yaml) is included for deployment.
 
-1. Fork the repository.
-2. Create a branch for your change.
-3. Implement the change and add or update relevant tests.
-4. Run the test suite locally.
-5. Open a pull request with a concise description of the change.
+1. Open [Render](https://render.com/).
+2. Select **New → Blueprint**.
+3. Connect the `MrCheeku/MatrixLAB` repository.
+4. Review the service configuration and deploy.
+5. Add `ANTHROPIC_API_KEY` and `MATRIXLAB_MODELS` as environment variables only if AI explanations are required.
 
-For mathematical changes, include test cases that demonstrate the expected behavior, including edge cases where appropriate.
+The service is configured to bind to the platform-provided port and use `/api/health` as its health check.
 
-## Project status
+> **Deployment status:** the Blueprint configuration is in the repository. A public hosted instance is not available until the repository is connected and deployed through Render.
 
-MatrixLAB is an evolving educational software project. The core matrix calculator runs locally without third-party backend dependencies. AI explanations are an optional integration and require user-provided Anthropic credentials.
+---
 
-For bug reports or feature requests, use the [GitHub Issues](https://github.com/MrCheeku/MatrixLAB/issues) page.
+## 📌 Project Status
+
+MatrixLAB is an evolving educational project. The local matrix calculator and its exact-arithmetic engine are the core experience; AI explanations are an optional integration that requires user-provided Anthropic credentials.
+
+For questions, bugs, or feature requests, open an issue in the [MatrixLAB repository](https://github.com/MrCheeku/MatrixLAB/issues).
+
+---
+
+## 🌐 Official Links
+
+<div align="center">
+
+<a href="https://techwithcheeku.lovable.app/"><img src="https://img.shields.io/badge/Visit%20Tech%20with%20Cheeku-Website-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit Tech with Cheeku website" /></a>
+
+<a href="https://whatsapp.com/channel/0029Vb9OpwgD8SDvISwrn73Y"><img src="https://img.shields.io/badge/Join%20WhatsApp%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Join Tech with Cheeku WhatsApp channel" /></a>
+
+<a href="https://discord.gg/c9Ce54dw96"><img src="https://img.shields.io/badge/Join%20My%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join My Discord" /></a>
+
+</div>
+
+---
+
+## 👨‍💻 Engineered By
+
+<div align="center">
+
+<a href="https://github.com/MrCheeku"><img src="https://avatars.githubusercontent.com/u/235286067?v=4" width="88" height="88" alt="Mr.Cheeku GitHub avatar" /></a>
+
+### **Mr.Cheeku**
+
+<a href="https://github.com/MrCheeku"><img src="https://img.shields.io/badge/Visit%20Developer%20Profile-↗-111827?style=for-the-badge&logo=github&logoColor=white" alt="Visit Mr.Cheeku's GitHub profile" /></a>
+
+</div>
 
 ---
 
 <div align="center">
 
-**MatrixLAB**  
-*Precision in computation. Clarity in learning.*
+<a href="https://github.com/MrCheeku/MatrixLAB/issues">Report an issue</a>
+&nbsp;•&nbsp;
+<a href="https://github.com/MrCheeku/MatrixLAB">View source</a>
+&nbsp;•&nbsp;
+<a href="https://github.com/MrCheeku">Developer profile</a>
 
-Maintained by **[MrCheeku](https://github.com/MrCheeku)**
+<br /><br />
 
-[Repository](https://github.com/MrCheeku/MatrixLAB) · [Issues](https://github.com/MrCheeku/MatrixLAB/issues)
+<img src="assets/footer.svg" alt="MatrixLAB footer — precision in computation, clarity in learning" width="100%" />
 
 </div>
