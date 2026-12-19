@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MatrixLab: An Interactive Matrix Operations Calculator</title>
+<meta name="claude:search" content="MatrixLab is an interactive matrix calculator. Enter two matrices, pick an operation such as add, multiply, transpose, determinant or inverse, and see the result instantly in bracket notation. It looks like clean graph paper with large matrix brackets. Similar to a linear algebra calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f6fb;--grid:#dbe4f2;--panel:#fff;--ink:#1a2540;--mute:#5b6784;--blue:#2f5597;--blue-ink:#fff;--line:#c5d1e6;--err:#b3261e;--res:#e8effa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--grid:#1a2540;--panel:#151e33;--ink:#e6ebf7;--mute:#98a4c3;--blue:#7ea6ec;--blue-ink:#0f1626;--line:#2c3a5c;--err:#ff8a80;--res:#1a2744}}
+:root[data-theme="dark"]{--bg:#0f1626;--grid:#1a2540;--panel:#151e33;--ink:#e6ebf7;--mute:#98a4c3;--blue:#7ea6ec;--blue-ink:#0f1626;--line:#2c3a5c;--err:#ff8a80;--res:#1a2744}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 64px}
+h1{font:700 clamp(2.2rem,6vw,3.6rem)/1.05 Newsreader,Georgia,serif;color:var(--blue);margin:0 0 8px;letter-spacing:-.01em}
+.sub{font:500 1.15rem/1.4 Newsreader,Georgia,serif;margin:0 0 32px;max-width:36em}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ops button,.act button{font:600 .95rem "Instrument Sans",sans-serif;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:6px;cursor:pointer}
+.ops button[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:18px}
+.card.off{opacity:.45}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font:700 1.5rem Newsreader,serif;margin:0}
+.dims{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.9rem}
+select{font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:5px;padding:4px 6px}
+.mx-wrap{overflow-x:auto;padding:4px 0}
+.mx{display:inline-grid;gap:6px;padding:8px 16px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px 10px 10px 10px/14px}
+.mx input{width:64px;height:42px;text-align:center;font:600 1rem "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.mx .c{min-width:64px;height:42px;display:flex;align-items:center;justify-content:center;font:600 1.05rem "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;padding:0 4px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act button{padding:6px 10px;font-weight:400;font-size:.85rem}
+.scale{display:none;align-items:center;gap:8px;margin-bottom:24px}
+.scale.on{display:flex}
+.scale input{width:90px;font:600 1rem "Instrument Sans",sans-serif;padding:7px;border:1.5px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);text-align:center}
+.result{margin-top:20px;background:var(--res);border:1.5px solid var(--blue);border-radius:8px;padding:20px}
+.result h2{font:700 1.5rem Newsreader,serif;margin:0 0 4px;color:var(--blue)}
+.result .note{color:var(--mute);margin:0 0 14px;font-size:.92rem}
+.big{font:700 2.4rem Newsreader,serif}
+.err{color:var(--err);font-weight:600}
+@media(max-width:700px){.sheet{grid-template-columns:1fr}.mx input{width:52px}}
+@media(prefers-reduced-motion:no-preference){.result{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(4px);opacity:.6}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>MatrixLab</h1>
+<p class="sub">An interactive matrix operations calculator. Type numbers or fractions like 1/3, choose an operation, and the answer updates as you edit.</p>
+
+<div class="ops" id="ops" role="group" aria-label="Operation"></div>
+<div class="scale" id="scale"><label for="k">Scalar k</label><input id="k" value="2" inputmode="decimal"></div>
+
+<div class="sheet">
+<section class="card" id="cardA"></section>
+<section class="card" id="cardB"></section>
+</div>
+
+<section class="result" id="res" aria-live="polite"></section>
+</div>
+
+<script>
+const OPS=[
+{id:'add',n:'A + B',two:1},{id:'sub',n:'A − B',two:1},{id:'mul',n:'A × B',two:1},
+{id:'scale',n:'k · A'},{id:'T',n:'Transpose Aᵀ'},{id:'det',n:'Determinant'},
+{id:'inv',n:'Inverse A⁻¹'}];
+const mk=(r,c,id)=>Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>id?(i===j?'1':'0'):String(i*c+j+1)));
+const S={A:mk(3,3,true),B:mk(3,3,false)};
+S.A=[['2','1','0'],['1','3','1'],['0','1','4']];
+let op='add';
+const $=id=>document.getElementById(id);
+function num(s){s=String(s).trim();if(s==='')return NaN;if(s.includes('/')){const[p,q]=s.split('/');const v=Number(p)/Number(q);return isFinite(v)?v:NaN}return Number(s)}
+function fmt(x){if(Math.abs(x)<1e-10)return'0';for(let d=1;d<=60;d++){const n=x*d;if(Math.abs(n-Math.round(n))<1e-9)return d===1?String(Math.round(n)):Math.round(n)+'/'+d}return String(+x.toFixed(4))}
+function parse(M){const out=[];for(const row of M){const r=[];for(const v of row){const x=num(v);if(isNaN(x))return null;r.push(x)}out.push(r)}return out}
+const dims=M=>[M.length,M[0].length];
+function rref(M){const m=M.map(r=>r.slice()),R=m.length,C=m[0].length;let rk=0,piv=[];
+for(let c=0;c<C&&rk<R;c++){let p=rk;for(let i=rk+1;i<R;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;
+if(Math.abs(m[p][c])<1e-10)continue;[m[rk],m[p]]=[m[p],m[rk]];const d=m[rk][c];m[rk]=m[rk].map(v=>v/d);
+for(let i=0;i<R;i++)if(i!==rk){const f=m[i][c];m[i]=m[i].map((v,j)=>v-f*m[rk][j])}piv.push(c);rk++}
+return{m,rank:rk}}
+function det(M){const m=M.map(r=>r.slice()),n=m.length;let d=1;
+for(let c=0;c<n;c++){let p=c;for(let i=c+1;i<n;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;
+if(Math.abs(m[p][c])<1e-12)return 0;if(p!==c){[m[p],m[c]]=[m[c],m[p]];d=-d}d*=m[c][c];
+for(let i=c+1;i<n;i++){const f=m[i][c]/m[c][c];for(let j=c;j<n;j++)m[i][j]-=f*m[c][j]}}return d}
+function compute(){
+const A=parse(S.A),B=parse(S.B),o=OPS.find(x=>x.id===op);
+if(!A||(o.two&&!B))return{err:'Every cell needs a number or a fraction. Fix the empty or invalid cell to see the result.'};
+const [ra,ca]=dims(A),[rb,cb]=dims(B);
+switch(op){
+case'add':case'sub':if(ra!==rb||ca!==cb)return{err:`A is ${ra}×${ca} and B is ${rb}×${cb}. Both matrices need the same size to ${op==='add'?'add':'subtract'}.`};
+return{m:A.map((r,i)=>r.map((v,j)=>op==='add'?v+B[i][j]:v-B[i][j])),note:'Entry by entry.'};
+case'mul':if(ca!==rb)return{err:`A has ${ca} columns but B has ${rb} rows. Make A’s columns equal B’s rows to multiply.`};
+return{m:A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))),note:`Result is ${ra}×${cb}. Each cell is a row of A times a column of B.`};
+case'scale':{const k=num($('k').value);if(isNaN(k))return{err:'Enter a number for k.'};return{m:A.map(r=>r.map(v=>v*k)),note:'Every entry of A multiplied by k.'}}
+case'T':return{m:A[0].map((_,j)=>A.map(r=>r[j])),note:'Rows become columns.'};
+case'det':if(ra!==ca)return{err:'Determinant needs a square matrix. A has '+ra+' rows and '+ca+' columns.'};return{val:det(A),label:'det(A)'};
+case'inv':{if(ra!==ca)return{err:'Inverse needs a square matrix.'};if(Math.abs(det(A))<1e-10)return{err:'det(A) is 0, so A has no inverse. Change a value to make the rows independent.'};
+const aug=A.map((r,i)=>r.concat(r.map((_,j)=>i===j?1:0)));return{m:rref(aug).m.map(r=>r.slice(ca)),note:'Found by row reducing [A | I].'}}}}
+function matHTML(M,cls){return`<div class="mx" style="grid-template-columns:repeat(${M[0].length},auto)">${M.map(r=>r.map(v=>`<div class="c">${fmt(v)}</div>`).join('')).join('')}</div>`}
+function show(){const r=compute(),el=$('res'),o=OPS.find(x=>x.id===op);let h=`<h2>${o.n}</h2>`;
+if(r.err)h+=`<p class="err">${r.err}</p>`;
+else if(r.val!==undefined)h+=`<p class="note">${r.label}</p><div class="big">${fmt(r.val)}</div>`;
+else{h+=`<p class="note">${r.note}</p><div class="mx-wrap">${matHTML(r.m)}</div><div class="act"><button data-use="A">Use result as A</button><button data-use="B">Use result as B</button></div>`;window._last=r.m}
+el.innerHTML=h;el.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{S[b.dataset.use]=window._last.map(r=>r.map(fmt));build()})}
+function card(k){const M=S[k],r=M.length,c=M[0].length,sel=(n,v)=>`<select data-k="${k}" data-d="${n}" aria-label="${k} ${n}">${[1,2,3,4,5,6].map(i=>`<option ${i===v?'selected':''}>${i}</option>`).join('')}</select>`;
+return`<div class="head"><h2>Matrix ${k}</h2><div class="dims">${sel('rows',r)} × ${sel('cols',c)}</div></div>
+<div class="mx-wrap"><div class="mx" style="grid-template-columns:repeat(${c},auto)">${M.map((row,i)=>row.map((v,j)=>`<input data-k="${k}" data-i="${i}" data-j="${j}" value="${v}" inputmode="decimal" aria-label="${k} row ${i+1} column ${j+1}">`).join('')).join('')}</div></div>
+<div class="act"><button data-a="id" data-k="${k}">Identity</button><button data-a="rand" data-k="${k}">Random</button><button data-a="zero" data-k="${k}">Clear</button>${k==='A'?'<button data-a="swap">Swap A and B</button>':''}</div>`}
+function build(){const o=OPS.find(x=>x.id===op);$('cardA').innerHTML=card('A');$('cardB').innerHTML=card('B');$('cardB').classList.toggle('off',!o.two);
+$('scale').classList.toggle('on',op==='scale');
+document.querySelectorAll('.mx input').forEach(i=>i.oninput=()=>{S[i.dataset.k][+i.dataset.i][+i.dataset.j]=i.value;show()});
+document.querySelectorAll('select').forEach(s=>s.onchange=()=>{const k=s.dataset.k,M=S[k];let r=M.length,c=M[0].length;if(s.dataset.d==='rows')r=+s.value;else c=+s.value;
+S[k]=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>(M[i]&&M[i][j]!==undefined)?M[i][j]:'0'));build()});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,k=b.dataset.k;
+if(a==='swap'){[S.A,S.B]=[S.B,S.A]}else{const M=S[k],r=M.length,c=M[0].length;S[k]=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>a==='id'?(i===j?'1':'0'):a==='zero'?'0':String(Math.floor(Math.random()*19)-9)))}build()});
+show()}
+$('ops').innerHTML=OPS.map(o=>`<button data-op="${o.id}" aria-pressed="${o.id===op}">${o.n}</button>`).join('');
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.op;$('ops').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));build()};
+$('k').oninput=show;
+build();
+</script>
+</body>
+</html>
