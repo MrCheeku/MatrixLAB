@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: matrixlab
+    runtime: python
+    plan: free
+    buildCommand: python --version
+    startCommand: python backend/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
