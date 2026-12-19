@@ -136,6 +136,7 @@ MatrixLAB/
 │
 ├── .github/
 │   └── workflows/
+│       ├── static.yml
 │       └── tests.yml
 │
 ├── assets/
@@ -145,6 +146,7 @@ MatrixLAB/
 ├── static/
 │   └── index.html
 │
+├── index.html
 ├── engine.py
 ├── llm.py
 ├── resilient.py
@@ -155,6 +157,7 @@ MatrixLAB/
 ├── test_server.py
 │
 ├── BACKEND_README.md
+├── requirements.txt
 ├── .gitignore
 ├── README.md
 └── render.yaml
@@ -319,7 +322,19 @@ python -m unittest discover -s tests -v
 
 ## ☁️ Deployment
 
-A [Render Blueprint](render.yaml) is included for deployment.
+### GitHub Pages
+
+The standalone browser calculator is published with GitHub Pages:
+
+**[Open MatrixLAB Live](https://mrcheeku.github.io/MatrixLAB/)**
+
+The repository includes a root-level `index.html` for the Pages entry point. The `static/index.html` copy remains available for the Python HTTP server.
+
+The Pages workflow at `.github/workflows/static.yml` publishes the repository root whenever changes are pushed to `main`.
+
+### Render (Python API)
+
+A [Render Blueprint](render.yaml) is also included for running the Python HTTP API.
 
 1. Open [Render](https://render.com/).
 2. Select **New → Blueprint**.
@@ -327,9 +342,7 @@ A [Render Blueprint](render.yaml) is included for deployment.
 4. Review the service configuration and deploy.
 5. Add `ANTHROPIC_API_KEY` and `MATRIXLAB_MODELS` as environment variables only if AI explanations are required.
 
-The service is configured to bind to the platform-provided port and use `/api/health` as its health check.
-
-> **Deployment status:** the Blueprint configuration is in the repository. A public hosted instance is not available until the repository is connected and deployed through Render.
+The service binds to the platform-provided port and uses `/api/health` as its health check.
 
 ---
 
